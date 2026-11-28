@@ -1,0 +1,11 @@
+- Create a repository
+- Initialize the repository
+- node_modules, package.json, package-lock.json
+- Install express
+- Create a server
+- Listen to post 7777
+- Write request handlers for /hello, /test
+- Install nodemon and update scripts inside package.json
+- Difference between Caret and tilde (^ vs ~)
+- What are dependencies
+- What is the use of "-g" while npm install 
