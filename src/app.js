@@ -3,18 +3,10 @@ const app = express();
 
 // Order of routing matter a lot
 
-// This only handle GET call to /user
-app.get("/user", (req, res) => {
+// Dynamic routing use : colon
+app.get("/user/:userId/:name", (req, res) => {
+    console.log("req.params", req.params);
     res.send({firstName: "Akshay", lastName: "Saini"})
-})
-
-app.post("/user", (req, res) => {
-    // Saving data to DB
-    res.send("Data successfully saved to the database!")
-})
-
-app.delete("/user", (req, res) => {
-    res.send("Deleted successfully")
 })
 
 app.listen(3000, () => {
