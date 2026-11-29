@@ -1,18 +1,20 @@
 const express = require("express");
 const app = express();
 
-// Sequence of routing matter a lot
+// Order of routing matter a lot
 
-app.use("/test/2", (req, res) => {
-    res.send("Hello 2!");
+// This only handle GET call to /user
+app.get("/user", (req, res) => {
+    res.send({firstName: "Akshay", lastName: "Saini"})
 })
 
-app.use("/test", (req, res) => {
-    res.send("Say Hello!");
+app.post("/user", (req, res) => {
+    // Saving data to DB
+    res.send("Data successfully saved to the database!")
 })
 
-app.use("/", (req, res) => {
-    res.send("Without Route!");
+app.delete("/user", (req, res) => {
+    res.send("Deleted successfully")
 })
 
 app.listen(3000, () => {
