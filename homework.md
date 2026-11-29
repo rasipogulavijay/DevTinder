@@ -9,3 +9,11 @@
 - Difference between Caret and tilde (^ vs ~)
 - What are dependencies
 - What is the use of "-g" while npm install 
+
+- Initialize git
+- .gitingone 
+- Create a remote repo on github
+- Push all code to remote origin
+- Play with routes and route extensions ex. /hello, /, hello/2, /xyz
+- Order of routes matter a lot
+- Install Postman app and make a workspace/collection > test API call
