@@ -1,27 +1,27 @@
 const express = require("express");
 const app = express();
 
-// app.use("/route", [rH1, rH2, rH3, rH4, rH5]);
-// Order of routing matter a lot
+app.use("/", (req, res, next) => {
+    console.log("Handling / route");
+    // res.send("Response 1");
+    next();
+})
 
-app.use("/user", [
+app.get("/user",
     (req, res, next) => {
-        console.log("1st reposnse");
+        console.log("Handling /user route");
         next();
     },
     (req, res, next) => {
-        console.log("2nd response");
+        console.log("Handling /user route2");
         next();
+    },
+    (req, res) => {
+        console.log("Handling /user route3");
+        res.send("Response 3");
     }
-],
-    (req, res, next) => {
-        console.log("3rd response");
-        next();
-    },
-    (req, res, next) => {
-        console.log("4th response");
-        res.send("4th DATA sent!");
-    })
+)
+
 
 app.listen(3000, () => {
     console.log("Server runnig on port: 3000");
