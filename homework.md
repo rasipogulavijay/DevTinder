@@ -60,4 +60,8 @@
 - Add default
 - Create a custom validate function for gender
 - Improve DB schema - PUT all the appropriate validations on each field in Schema
-- Add timestamps to the userSchema 
+- Add timestamps to the userSchema
+- Add API level validation on PATCH request & Signup post api
+- DATA SANITIZING - Add API validation for each field in Schema
+- Install npm validator.js library
+- Explore validator library function and use validator funcs for password, email, url
