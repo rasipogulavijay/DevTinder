@@ -47,3 +47,17 @@
 - JS Object vs JSON (difference)
 - Add the express.json middleware to your app
 - Make your signup API dynamic to receive data from the end user
+- User.findOne with duplicate email ids, which object returned
+- API - GET user by emailId
+- API - Feed API - GET /feed -get all the users from the database
+- API -GET user by ID
+- Explore mongoose Documentation for Model methods
+- What are the options in a Model.findOneAndUpdate method, explore more about it
+- API - Update the user by emailId
+
+- Explore Schema Type options from the documentation
+- add required, unique, lowercase, uppercase, min, minLenght, trim
+- Add default
+- Create a custom validate function for gender
+- Improve DB schema - PUT all the appropriate validations on each field in Schema
+- Add timestamps to the userSchema 

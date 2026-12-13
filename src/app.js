@@ -17,6 +17,60 @@ app.post("/signup", async(req, res) => {
     }
 })
 
+// GET user by emailID
+app.get("/user", async (req, res) => {
+    const userEmail = req.body.emailId;
+
+    try {
+        const users = await User.find({emailId: userEmail});
+        if(users.length === 0) {
+            res.status(404).send("User not found");
+        } else {
+            res.send(users);
+        }
+    } catch(err) {
+        res.status(400).send("Something went wrong");
+    }
+
+})
+
+// GET /feed API to get all the users
+app.get("/feed", async(req, res) => {
+    try {
+        const users = await User.find({});
+        res.send(users);
+    } catch(err) {
+        res.status(400).send("Something went wrong");
+    }
+})
+
+// Delete user by ID
+app.delete("/user", async(req, res) => {
+    const userId = req.body.userId;
+    try {
+        const user = await User.findByIdAndDelete({_id: userId});
+        res.send("User deleted successfully")
+    } catch(err) {
+        res.status(400).send("Something went wrong");
+    }
+})
+
+// Update - user by ID
+app.patch("/user", async(req, res) => {
+    const userId = req.body.userId;
+    const data = req.body;
+    try {
+        const user = await User.findByIdAndUpdate({_id: userId}, data, {
+            returnDocument: "after",
+            runValidators: true,
+        });
+        console.log(user);
+        res.send("User updated successfully!");
+    } catch(err) {
+        res.status(400).send("Something went wrong")
+    }
+})
+
 connectDB()
     .then(() => {
         console.log("database connection establised....");
