@@ -3,15 +3,11 @@ const app = express();
 const connectDB = require("./config/database");
 const User = require("./models/user");
 
+app.use(express.json());
+
 app.post("/signup", async(req, res) => {
     // Creating a instance of User model
-    const user = new User({
-        firstName: "vijay",
-        lastName: "Kumar",
-        emailId: "rvk@gmail.com",
-        password: "rvk@123"
-    })
-
+    const user = new User(req.body);
     // Error handling wrap all the code by try, catch block
     try {
         await user.save();
