@@ -65,3 +65,4 @@
 - DATA SANITIZING - Add API validation for each field in Schema
 - Install npm validator.js library
 - Explore validator library function and use validator funcs for password, email, url
+- NEVER TRUST req.body
