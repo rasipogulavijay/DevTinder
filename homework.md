@@ -66,3 +66,9 @@
 - Install npm validator.js library
 - Explore validator library function and use validator funcs for password, email, url
 - NEVER TRUST req.body
+
+- Validate data in signup API
+- Install bcrypt package
+- Create PasswordHash using bcrypt.hash & save the user is encrypted password
+- Create login API
+- Compare passwords and throw errors if email or password is invalid
