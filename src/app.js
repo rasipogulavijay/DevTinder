@@ -4,8 +4,13 @@ const connectDB = require("./config/database");
 const User = require("./models/user");
 const { validateSignUpData } = require("./utils/validation");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const cookieParser = require("cookie-parser");
+const { userAuth } = require("./middlewares/auth");
+
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.post("/signup", async (req, res) => {
     try {
@@ -38,13 +43,17 @@ app.post("/login", async (req, res) => {
         // validate email id existed in DB
         const { emailId, password } = req.body;
         const user = await User.findOne({ emailId: emailId });
-        console.log(user);
         if (!user) {
             throw new Error("Invalid credentials!")
         }
         // compare req.body.password with database password hash
-        const isPasswordValid = await bcrypt.compare(password, user.password);
+        const isPasswordValid = await user.validatePassword(password);
         if (isPasswordValid) {
+            // Create JWT token 
+            const token  = await user.getJWT();
+            // Add the token to the cookie and send the response back to the user
+
+            res.cookie("token", token);
             res.send("login successful!!!");
         } else {
            throw new Error("Invalid credentials!"); 
@@ -52,6 +61,23 @@ app.post("/login", async (req, res) => {
     } catch (err) {
         res.status(400).send("ERROR : " + err.message);
     }
+})
+
+// GET - Profile
+app.get("/profile", userAuth, async (req, res) => {
+    try {
+        const user = req.user;
+        res.send(user);
+    } catch (err) {
+        res.status(400).send("ERROR : " + err.message);
+    }
+})
+
+// POST - Connection Request
+app.post("/sendConnectionRequest", userAuth, async(req, res) => {
+    console.log("Connection Request");
+
+    res.send("Sending Connection Request!");
 })
 
 // GET user by emailID
